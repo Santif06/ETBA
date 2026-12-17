@@ -1,0 +1,15 @@
+# Insumos locales descargados desde Google Sheets
+imports_local/
+*.xlsx
+*.csv
+
+# Entorno virtual y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor / Sistema operativo (Windows)
+.vscode/
+.DS_Store
+Thumbs.db

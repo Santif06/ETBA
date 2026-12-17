@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Datos públicos del torneo ETBA",
+  "description": "Contrato generado desde las hojas deportivas del XLSX del torneo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "equipos",
+    "fixture",
+    "tablasPosiciones",
+    "institucional"
+  ],
+  "properties": {
+    "equipos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "nombre",
+          "zona",
+          "jugadores",
+          "estado",
+          "escuelaTecnica"
+        ],
+        "properties": {
+          "id": {
+            "type": ["string", "null"]
+          },
+          "nombre": {
+            "type": ["string", "null"]
+          },
+          "zona": {
+            "type": ["string", "null"]
+          },
+          "jugadores": {
+            "type": ["number", "string", "null"]
+          },
+          "estado": {
+            "type": ["string", "null"]
+          },
+          "escuelaTecnica": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "fixture": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "fecha",
+          "zona",
+          "local",
+          "gl",
+          "gv",
+          "visitante",
+          "estado",
+          "mvp"
+        ],
+        "properties": {
+          "id": {
+            "type": ["string", "null"]
+          },
+          "fecha": {
+            "type": ["integer", "number", "string", "null"]
+          },
+          "zona": {
+            "type": ["string", "null"],
+            "description": "ZONA y SECTOR se normalizan al mismo campo."
+          },
+          "local": {
+            "type": ["string", "null"]
+          },
+          "gl": {
+            "type": ["number", "null"]
+          },
+          "gv": {
+            "type": ["number", "null"]
+          },
+          "visitante": {
+            "type": ["string", "null"]
+          },
+          "estado": {
+            "type": ["string", "null"]
+          },
+          "mvp": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "tablasPosiciones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zonaA", "zonaB", "general"],
+      "properties": {
+        "zonaA": {
+          "$ref": "#/$defs/tabla"
+        },
+        "zonaB": {
+          "$ref": "#/$defs/tabla"
+        },
+        "general": {
+          "$ref": "#/$defs/tabla"
+        }
+      }
+    },
+    "institucional": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quienesSomos",
+        "whatsappUrl",
+        "instagramUrl",
+        "actualizacion"
+      ],
+      "properties": {
+        "quienesSomos": {
+          "type": "null"
+        },
+        "whatsappUrl": {
+          "type": "null"
+        },
+        "instagramUrl": {
+          "type": "null"
+        },
+        "actualizacion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ultimaSync"],
+          "properties": {
+            "ultimaSync": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tabla": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pos",
+          "equipo",
+          "pg",
+          "pe",
+          "pp",
+          "gf",
+          "gc",
+          "dg",
+          "puntos",
+          "clasif",
+          "igualdad"
+        ],
+        "properties": {
+          "pos": {
+            "type": ["number", "string", "null"]
+          },
+          "equipo": {
+            "type": ["string", "null"]
+          },
+          "pg": {
+            "type": ["number", "string", "null"]
+          },
+          "pe": {
+            "type": ["number", "string", "null"]
+          },
+          "pp": {
+            "type": ["number", "string", "null"]
+          },
+          "gf": {
+            "type": ["number", "string", "null"]
+          },
+          "gc": {
+            "type": ["number", "string", "null"]
+          },
+          "dg": {
+            "type": ["number", "string", "null"]
+          },
+          "puntos": {
+            "type": ["number", "string", "null"]
+          },
+          "clasif": {
+            "type": ["string", "null"]
+          },
+          "igualdad": {
+            "type": ["boolean", "number", "string", "null"]
+          }
+        }
+      }
+    }
+  }
+}

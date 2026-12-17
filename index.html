@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Fixture, resultados, posiciones y equipos del torneo de fútbol ETBA."
+    >
+    <meta name="theme-color" content="#111111">
+    <title>Torneo ETBA | Fútbol</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Torneo ETBA, inicio">
+          <span class="brand-mark" aria-hidden="true">ET</span>
+          <span class="brand-copy">
+            <span class="brand-name">ETBA</span>
+            <span class="brand-caption">Torneo de fútbol</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#fixture">Fixture</a>
+          <a href="#posiciones">Posiciones</a>
+          <a href="#equipos">Equipos</a>
+          <a href="#institucional">El club</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <p class="load-error" id="load-error" role="alert" hidden></p>
+
+      <section class="hero" id="inicio" aria-labelledby="page-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Competencia · ETBA</p>
+            <h1 id="page-title">El torneo.<br>Fecha a fecha.</h1>
+            <p class="hero-description">
+              Fixture, resultados y posiciones. Todo el campeonato en un solo lugar.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#fixture">
+                Ver fixture <span aria-hidden="true">↓</span>
+              </a>
+              <a class="button button-secondary" href="#posiciones">Ver posiciones</a>
+            </div>
+          </div>
+
+          <aside class="hero-summary" aria-label="Resumen del torneo">
+            <p class="eyebrow">Resumen de competencia</p>
+            <ul class="summary-list">
+              <li>
+                <span class="summary-label">Equipos</span>
+                <strong class="summary-value" id="summary-equipos">—</strong>
+              </li>
+              <li>
+                <span class="summary-label">Zonas</span>
+                <strong class="summary-value" id="summary-zonas">—</strong>
+              </li>
+              <li>
+                <span class="summary-label">Fechas</span>
+                <strong class="summary-value" id="summary-fechas">—</strong>
+              </li>
+            </ul>
+            <p class="sync-note">
+              Datos actualizados: <span id="ultima-sync">Pendiente</span>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-section" id="fixture" aria-labelledby="fixture-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Partidos y resultados</p>
+              <h2 id="fixture-title">Fixture</h2>
+              <p class="section-intro">
+                Consultá los partidos por fecha y seguí cada resultado.
+              </p>
+            </div>
+            <span class="section-number" aria-hidden="true">01</span>
+          </div>
+          <div
+            class="fixture-list"
+            id="fixture-list"
+            data-fixture-list
+            aria-live="polite"
+          >
+            <p class="empty-state">
+              El fixture se mostrará acá al conectar los datos del torneo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="posiciones" aria-labelledby="posiciones-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">La competencia, en números</p>
+              <h2 id="posiciones-title">Posiciones</h2>
+              <p class="section-intro">
+                Tablas oficiales ordenadas según los valores del torneo.
+              </p>
+            </div>
+            <span class="section-number" aria-hidden="true">02</span>
+          </div>
+
+          <nav class="standings-nav" aria-label="Tablas de posiciones">
+            <a href="#tabla-zona-a">Zona A</a>
+            <a href="#tabla-zona-b">Zona B</a>
+            <a href="#tabla-general">General</a>
+          </nav>
+
+          <div class="standings-grid">
+            <article class="standings-panel" id="tabla-zona-a">
+              <h3>Zona A</h3>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Tabla de posiciones de Zona A"
+                tabindex="0"
+              >
+                <table class="standings-table">
+                  <caption class="visually-hidden">Posiciones de Zona A</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Pos.</th>
+                      <th scope="col">Equipo</th>
+                      <th scope="col">PG</th>
+                      <th scope="col">PE</th>
+                      <th scope="col">PP</th>
+                      <th scope="col">GF</th>
+                      <th scope="col">GC</th>
+                      <th scope="col">DG</th>
+                      <th scope="col">PUNTOS</th>
+                      <th scope="col">CLASIF.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-zona-a-body" data-standings="zonaA"></tbody>
+                </table>
+              </div>
+              <p class="empty-state standings-empty" id="tabla-zona-a-empty">
+                La tabla se mostrará al conectar los datos.
+              </p>
+            </article>
+
+            <article class="standings-panel" id="tabla-zona-b">
+              <h3>Zona B</h3>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Tabla de posiciones de Zona B"
+                tabindex="0"
+              >
+                <table class="standings-table">
+                  <caption class="visually-hidden">Posiciones de Zona B</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Pos.</th>
+                      <th scope="col">Equipo</th>
+                      <th scope="col">PG</th>
+                      <th scope="col">PE</th>
+                      <th scope="col">PP</th>
+                      <th scope="col">GF</th>
+                      <th scope="col">GC</th>
+                      <th scope="col">DG</th>
+                      <th scope="col">PUNTOS</th>
+                      <th scope="col">CLASIF.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-zona-b-body" data-standings="zonaB"></tbody>
+                </table>
+              </div>
+              <p class="empty-state standings-empty" id="tabla-zona-b-empty">
+                La tabla se mostrará al conectar los datos.
+              </p>
+            </article>
+
+            <article class="standings-panel" id="tabla-general">
+              <h3>Tabla general</h3>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Tabla general de posiciones"
+                tabindex="0"
+              >
+                <table class="standings-table">
+                  <caption class="visually-hidden">Posiciones de la tabla general</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Pos.</th>
+                      <th scope="col">Equipo</th>
+                      <th scope="col">PG</th>
+                      <th scope="col">PE</th>
+                      <th scope="col">PP</th>
+                      <th scope="col">GF</th>
+                      <th scope="col">GC</th>
+                      <th scope="col">DG</th>
+                      <th scope="col">PUNTOS</th>
+                      <th scope="col">CLASIF.</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-general-body" data-standings="general"></tbody>
+                </table>
+              </div>
+              <p class="empty-state standings-empty" id="tabla-general-empty">
+                La tabla se mostrará al conectar los datos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="equipos" aria-labelledby="equipos-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Los protagonistas</p>
+              <h2 id="equipos-title">Equipos</h2>
+              <p class="section-intro">
+                Planteles y zonas de la competencia.
+              </p>
+            </div>
+            <span class="section-number" aria-hidden="true">03</span>
+          </div>
+          <div class="team-grid" id="team-list" data-team-list aria-live="polite">
+            <p class="empty-state">
+              Los equipos se mostrarán acá al conectar los datos del torneo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="page-section"
+        id="institucional"
+        aria-labelledby="institucional-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Información</p>
+              <h2 id="institucional-title">El club</h2>
+            </div>
+            <span class="section-number" aria-hidden="true">04</span>
+          </div>
+          <div class="club-panel">
+            <div>
+              <h3>Sobre ETBA</h3>
+              <p id="quienes-somos">
+                La información institucional estará disponible próximamente.
+              </p>
+            </div>
+            <dl class="institutional-list">
+              <div>
+                <dt>Escuela técnica</dt>
+                <dd id="escuela-tecnica">A confirmar</dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd id="whatsapp-contacto">No disponible</dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd id="instagram-contacto">No disponible</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>ETBA · Torneo de fútbol</p>
+        <a href="#inicio">Volver al inicio ↑</a>
+      </div>
+    </footer>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
