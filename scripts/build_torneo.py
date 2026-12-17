@@ -21,7 +21,10 @@ from openpyxl.utils.exceptions import InvalidFileException
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-REQUIRED_SHEETS = ("EQUIPOS", "FIXTURE", "TABLAS DE POSICIONES")
+TEAMS_SHEET = "BRIAN - EQUIPOS"
+FIXTURE_SHEET = "BRIAN - FIXTURE"
+STANDINGS_SHEET = "BRIAN - TABLAS DE POSICIONES"
+REQUIRED_SHEETS = (TEAMS_SHEET, FIXTURE_SHEET, STANDINGS_SHEET)
 TEAM_ROWS = range(7, 21)
 TEAM_COLUMNS = ("id", "nombre", "zona", "jugadores", "estado")
 TABLE_SECTIONS = (
@@ -92,6 +95,15 @@ def clean_text(value: Any) -> str | None:
     if is_blank(value):
         return None
     return str(value).strip()
+
+
+def clean_mvp(value: Any) -> str | None:
+    text = clean_text(value)
+    if text is None:
+        return None
+    if "|" in text:
+        return text.split("|", maxsplit=1)[0].strip() or None
+    return text
 
 
 def json_value(value: Any) -> Any:
@@ -272,7 +284,7 @@ def read_fixture(worksheet: Any) -> tuple[list[dict[str, Any]], list[str]]:
                 "gv": gv,
                 "visitante": clean_text(values.get("visitante")),
                 "estado": status,
-                "mvp": clean_text(values.get("mvp")),
+                "mvp": clean_mvp(values.get("mvp")),
             }
         )
     return matches, warnings
@@ -437,9 +449,9 @@ def build_payload(input_path: Path) -> tuple[dict[str, Any], list[str], list[str
                 "Faltan hojas requeridas: " + ", ".join(missing_sheets) + "."
             )
 
-        teams = read_teams(workbook["EQUIPOS"])
-        matches, fixture_warnings = read_fixture(workbook["FIXTURE"])
-        tables = read_tables(workbook["TABLAS DE POSICIONES"])
+        teams = read_teams(workbook[TEAMS_SHEET])
+        matches, fixture_warnings = read_fixture(workbook[FIXTURE_SHEET])
+        tables = read_tables(workbook[STANDINGS_SHEET])
         errors, validation_warnings = validate_tournament(teams, matches, tables)
 
         payload = {
