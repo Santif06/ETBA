@@ -1,30 +1,25 @@
-Contexto del Proyecto — Pieza 3 (Incremento 1)
-Objetivo de la Pieza 3: implementar la carga de data/torneo.json y el renderizado dinámico en el DOM usando JavaScript Vanilla modular (ES Modules), reemplazando los placeholders de index.html por los datos reales del torneo.
+# Torneo ETBA
 
-Archivos objetivo (ya creados en js/):
+Sitio estático del torneo. El contenido público se genera en `data/torneo.json`
+a partir del Excel local y se publica en Vercel desde la raíz del proyecto.
 
-js/data-loader.js: hacer fetch('./data/torneo.json'), manejar errores de carga con un mensaje claro en pantalla y devolver el objeto normalizado.
+## Actualizar fechas
 
-js/render-home.js: completar el resumen de competencia del hero (EQUIPOS, ZONAS, FECHAS, y fecha/hora de actualización desde actualizacion).
+1. Descargá el Excel actualizado y guardalo como
+   `imports_local/ETBA MANAGEMENT.xlsx`.
+2. Desde la raíz del proyecto, generá los datos y ejecutá las pruebas:
 
-js/render-fixture.js: renderizar los partidos agrupados o filtrables por fecha (FECHA 01 a FECHA 07), mostrando zona (A, B, INTERZONAL), equipos (local vs visitante), marcador (GL/GV cuando esté finalizado), estado (FINALIZADO / PENDIENTE) y MVP si existe.
+   ```powershell
+   python scripts\build_torneo.py
+   python -m unittest discover -s tests
+   ```
 
-js/render-posiciones.js: renderizar las tablas Zona A, Zona B y Tabla general respetando exactamente el orden y los valores que ya trae data/torneo.json (sin recalcular puntos, diferencia de gol ni desempates). Incluir todas las columnas del contrato (POS., EQUIPO, PG, PE, PP, GF, GC, DG, PUNTOS, CLASIF.).
+3. Probá el sitio localmente:
 
-js/render-equipos.js: listar los 14 equipos con su zona y plantel (jugadores), manejando escuelaTecnica: null (y los campos de institucional en null) sin mostrar "null" ni "undefined" en pantalla.
+   ```powershell
+   python -m http.server 8000
+   ```
 
-js/app.js: orquestar la carga inicial, invocar cada módulo de renderizado, activar la navegación/tabs (por ejemplo, cambiar entre Zona A, Zona B y General o filtrar fechas) y actualizar index.html si hace falta enlazar <script type="module" src="./js/app.js"></script>.
-
-Detalles de robustez y estética:
-
-Mantener el diseño minimalista en blanco y negro de alto contraste ya definido en css/tokens.css y css/styles.css.
-
-Manejar siempre valores nulos/vacíos de forma limpia (ej. "—" o texto sutil en lugar de null).
-
-Si tocás css/styles.css, que sea únicamente para ajustes mínimos de renderizado (por ejemplo, que el nav en 400 px de ancho no recorte "El club").
-
-Restricción de alcance para esta pieza:
-
-No modificar scripts/build_torneo.py, tests/test_build_torneo.py ni data/torneo.json.
-
-Mantener JavaScript Vanilla puro, sin librerías ni frameworks externos.
+   Abrí `http://localhost:8000` y revisá fixture, posiciones y equipos.
+4. Confirmá los cambios, hacé `git push` a la rama conectada con Vercel y
+   verificá el auto-deploy.
