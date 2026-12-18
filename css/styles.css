@@ -100,6 +100,7 @@ button:focus-visible,
   font-size: var(--text-sm);
   font-weight: 800;
   letter-spacing: -0.06em;
+  object-fit: cover;
 }
 
 .brand-copy {
@@ -298,6 +299,13 @@ button:focus-visible,
 .section-number {
   padding-top: var(--space-1);
   color: var(--color-muted);
+}
+
+.section-logo {
+  width: 6rem;
+  height: 6rem;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
 .empty-state {
@@ -529,6 +537,47 @@ button:focus-visible,
   border: var(--border-width) solid var(--color-line);
 }
 
+.team-crest {
+  display: grid;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  background: var(--color-surface);
+}
+
+.team-crest-image {
+  position: absolute;
+  inset: 2%;
+  display: block;
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.team-crest:hover .team-crest-image {
+  transform: scale(1.04);
+}
+
+.team-crest-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 8rem;
+  place-items: center;
+  border: var(--border-width) dashed var(--color-line-strong);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .team-card-heading {
   display: flex;
   align-items: start;
@@ -575,6 +624,32 @@ button:focus-visible,
 .club-panel p {
   margin: 0;
   color: var(--color-muted);
+}
+
+.club-panel .club-tagline {
+  margin-top: var(--space-4);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.contact-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 .institutional-list {
@@ -697,5 +772,9 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .team-crest-image {
+    transition: none;
   }
 }
