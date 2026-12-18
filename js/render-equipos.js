@@ -18,19 +18,19 @@ function createCrestFallback(team, message) {
 }
 
 const TEAM_CREST_FILES = new Map([
-  ["Chamakitos FC", "chamakitos.jpg.jpeg"],
-  ["Popiteam", "popiteam.jpg.jpeg"],
-  ["R8 FC", "r8_fc.jpg.jpeg"],
-  ["Los Pibes del Magnasco", "los_pibes_del_magnasco.jpg.jpeg"],
-  ["Todo Suela FC", "todo_suela.jpg.jpeg"],
-  ["La Escena", "la_escena.jpg.jpeg"],
-  ["Mekateam", "mekateam.jpg.jpeg"],
-  ["Libano FC", "libano_fc.jpg.jpeg"],
-  ["Blackout FC", "blackout.jpg.jpeg"],
-  ["Mecánica FC", "mecanica_fc.jpg.jpeg"],
-  ["Los Rega", "los_rega.jpg.jpeg"],
-  ["Triple Y", "triple_y.jpg.jpeg"],
-  ["Real OHM", "real_ohm.jpg.jpeg"],
+  ["Chamakitos FC", "chamakitos_fc.jpeg"],
+  ["Popiteam", "popiteam.jpeg"],
+  ["R8 FC", "R8FC.jpeg"],
+  ["Los Pibes del Magnasco", "los_pibes_del_magnasco.jpeg"],
+  ["Todo Suela FC", "todo_suela.jpeg"],
+  ["La Escena", "la_escena.jpeg"],
+  ["Mekateam", "mekateam.jpeg"],
+  ["Libano FC", "libano_fc.jpeg"],
+  ["Blackout FC", "blackout_fc.jpeg"],
+  ["Mecánica FC", "mecanica_fc.jpeg"],
+  ["Los Rega", "los_rega.jpeg"],
+  ["Triple Y", "triple_y.jpeg"],
+  ["Real OHM", "real_ohm.jpeg"],
 ]);
 
 const TECHNICAL_SCHOOL_BY_TEAM = new Map([
