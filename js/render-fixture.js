@@ -37,8 +37,21 @@ function renderMatch(match) {
   return card;
 }
 
-export function renderFixture(container, matches, selectedDate = "todas") {
+function latestDate(matches) {
+  return matches.reduce((latest, match) => {
+    const date = match.fecha;
+    if (date === null || date === undefined || date === "") return latest;
+    return latest === null || Number(date) > Number(latest) ? date : latest;
+  }, null);
+}
+
+function latestDateWithResults(matches) {
+  return latestDate(matches.filter((match) => match.estado === "FINALIZADO"));
+}
+
+export function renderFixture(container, matches, selectedDate) {
   const dates = [...new Set(matches.map((match) => match.fecha))];
+  const initialDate = latestDateWithResults(matches) ?? latestDate(matches);
   const controls = createElement("div", "fixture-controls");
   const label = createElement("label", "", "Filtrar por fecha");
   label.htmlFor = "fixture-date-filter";
@@ -56,7 +69,8 @@ export function renderFixture(container, matches, selectedDate = "todas") {
     option.value = String(date);
     select.append(option);
   }
-  select.value = dates.some((date) => String(date) === selectedDate) ? selectedDate : "todas";
+  const dateToSelect = selectedDate ?? (initialDate === null ? "todas" : String(initialDate));
+  select.value = dates.some((date) => String(date) === dateToSelect) ? dateToSelect : "todas";
   controls.append(label, select);
 
   const visibleMatches =
