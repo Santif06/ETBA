@@ -537,14 +537,14 @@ button:focus-visible,
 }
 
 .team-card {
-  padding: var(--space-4);
+  padding: var(--space-2);
   border: var(--border-width) solid var(--color-line);
 }
 
 .team-crest {
   display: grid;
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1;
   place-items: center;
   overflow: hidden;
   width: 100%;
